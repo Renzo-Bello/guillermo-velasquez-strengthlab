@@ -25,7 +25,10 @@ function routineFor(s){
 }
 function exerciseRest(){return '3 min';}
 function dayPlan(){return routineFor(session());}
-function exerciseImage(ex){return EXERCISE_IMAGES[ex.id]||ex.image||'';}
+function exerciseImage(ex){
+ const source=EXERCISE_IMAGES[ex.id] || ex.image;
+ return source ? source+'?v=gv-fotos-2' : '';
+}
 function exerciseVideo(ex){return Plan.safeVideo(ex.video)||'';}
 function videoLabel(video){
  if(/^https:\/\/(?:www\.)?youtube\.com\/shorts\//.test(video))return 'Ver Short ↗';
