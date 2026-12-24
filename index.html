@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0D0D0D"><meta name="description" content="Programa de entrenamiento de Guillermo Velásquez. Registro de cargas y peso corporal."><meta name="robots" content="noindex"><title>Guillermo Velásquez · StrengthLab</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css?v=gv1"><script src="exercise-images.js?v=gv1" defer></script><script src="program-config.js?v=gv1" defer></script><script src="published-program.js?v=gv1" defer></script><script src="routine.js?v=gv1" defer></script><script src="exercise-swaps.js?v=gv1" defer></script><script src="technique.js?v=gv1" defer></script><script src="vendor/jspdf.umd.min.js?v=gv1" defer></script><script src="vendor/jspdf.plugin.autotable.min.js?v=gv1" defer></script><link rel="stylesheet" href="cloud.css?v=gv1"><script src="plan.js?v=gv1" defer></script><script src="progress.js?v=gv1" defer></script><script src="local.js?v=gv1" defer></script><script src="muscles.js?v=gv1" defer></script><script src="app.js?v=gv-fotos-2" defer></script><script src="reports.js?v=gv1" defer></script><script src="editor.js?v=gv1" defer></script><script src="onboarding.js?v=gv1" defer></script></head>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0D0D0D"><meta name="description" content="Programa de entrenamiento de Guillermo Velásquez. Registro de cargas y peso corporal."><meta name="robots" content="noindex"><title>Guillermo Velásquez · StrengthLab</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap"><link rel="stylesheet" href="style.css?v=recordatorios-1"><script src="exercise-images.js?v=gv1" defer></script><script src="program-config.js?v=gv1" defer></script><script src="published-program.js?v=gv1" defer></script><script src="routine.js?v=gv1" defer></script><script src="exercise-swaps.js?v=recordatorios-1" defer></script><script src="technique.js?v=gv1" defer></script><script src="vendor/jspdf.umd.min.js?v=gv1" defer></script><script src="vendor/jspdf.plugin.autotable.min.js?v=gv1" defer></script><link rel="stylesheet" href="cloud.css?v=gv1"><script src="plan.js?v=recordatorios-1" defer></script><script src="progress.js?v=gv1" defer></script><script src="local.js?v=gv1" defer></script><script src="muscles.js?v=recordatorios-1" defer></script><script src="app.js?v=recordatorios-1" defer></script><script src="reports.js?v=recordatorios-1" defer></script><script src="editor.js?v=gv1" defer></script><script src="onboarding.js?v=recordatorios-1" defer></script><script src="reminders-config.js?v=recordatorios-1" defer></script><script src="reminders.js?v=recordatorios-1" defer></script></head>
 <body><header><a class="brand" href="#inicio" aria-label="StrengthLab Inicio">STRENGTH<span>LAB</span></a><div class="athlete"><span class="avatar">GV</span><span>Guillermo Velásquez</span></div></header>
 <main id="workspace"><div class="account-bar"><span id="account-role">Registros guardados en este navegador</span><div><a class="quiet coach-panel-link" href="coach.html">Panel del entrenador</a><button id="show-guide" class="quiet">Guía rápida</button></div></div><div id="sync-alert" role="status" hidden></div><section class="intro"><div><h1>Guillermo Velásquez</h1><p class="plan-meta">INTRODUCCIÓN · <span id="current-period">Mes 1 · Semana 1 de 4</span> · 4 DÍAS</p></div></section>
 <nav id="main-nav" aria-label="Secciones">
@@ -16,6 +16,36 @@
     </div>
   </div>
   <div class="location-picker"><p>¿Dónde entrenas hoy?</p><div role="group" aria-label="Lugar de entrenamiento"><button type="button" data-location="0" aria-pressed="true">Gimnasio</button><button type="button" data-location="1" aria-pressed="false">Casa</button></div><small data-location-help></small></div><div id="home-week" class="days" aria-label="Entrenar un día de la semana"></div>
+  <section id="recordatorios" class="reminders" aria-labelledby="reminders-title">
+    <div class="reminders-head">
+      <h2 id="reminders-title">Recordatorios</h2>
+      <p class="muted">Añádelos una sola vez a tu calendario. El teléfono te avisará aunque la app esté cerrada.</p>
+    </div>
+    <div class="reminder-grid">
+      <article id="training-reminder" class="reminder-card wide">
+        <p class="eyebrow">ENTRENAMIENTO · 4 DÍAS POR SEMANA</p>
+        <h3 id="training-today">Elige tus días de entrenamiento</h3>
+        <p id="training-detail" class="muted" aria-live="polite"></p>
+        <div id="training-days" class="weekday-picker" role="group" aria-label="Días de entrenamiento"></div>
+        <label class="reminder-time" for="training-time">Hora de entrenamiento<input id="training-time" type="time" required></label>
+        <ol id="training-plan" class="training-plan"></ol>
+        <div class="reminder-actions"><a id="training-calendar" class="primary" href="#inicio">Añadir al calendario</a></div>
+      </article>
+      <article class="reminder-card">
+        <p class="eyebrow">PASOS · TODOS LOS DÍAS</p>
+        <h3 id="steps-title">10.000 pasos al día</h3>
+        <p id="steps-detail" class="muted"></p>
+        <div class="reminder-actions"><a id="steps-calendar" class="primary" href="#inicio">Añadir al calendario</a></div>
+      </article>
+      <article id="meeting-reminder" class="reminder-card">
+        <p id="meeting-frequency" class="eyebrow">VIDEOLLAMADA CON RENZO</p>
+        <h3 id="meeting-next">Próxima videollamada</h3>
+        <p id="meeting-detail" class="muted"></p>
+        <div class="reminder-actions"><a id="meeting-calendar" class="primary" href="#inicio">Añadir al calendario</a><a id="meeting-link" class="reminder-link" href="#inicio" target="_blank" rel="noopener noreferrer" hidden>Unirse a la videollamada ↗</a></div>
+      </article>
+    </div>
+    <p class="muted reminders-note">En iPhone, abre esta página en Safari. Si cambias tus días u hora, borra la serie anterior en tu calendario y vuelve a añadirla.</p>
+  </section>
   <div class="home-resources">
     <article class="home-resource">
       <h3>Nutrición</h3>
