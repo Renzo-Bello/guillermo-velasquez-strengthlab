@@ -1,6 +1,6 @@
 window.GUILLERMO_PROGRAM = {
-  "id": "9986342f-a191-41f2-b38e-6050f21ee906",
-  "publishedAt": "2026-12-04T12:00:00.000Z",
+  "id": "b8e21e87-0744-4e0c-9d64-2c43741dca36",
+  "publishedAt": "2026-12-30T18:35:51.000Z",
   "days": [
     {
       "name": "Superior · Empuje",
@@ -472,17 +472,17 @@ window.GUILLERMO_PROGRAM = {
           ]
         },
         {
-          "id": "flexiones",
-          "name": "Flexiones de brazos",
-          "note": "Mantén el cuerpo alineado. Puedes apoyar las rodillas para ajustar la dificultad. Registra 0 kg.",
+          "id": "aperturas-banda",
+          "name": "Aperturas de pecho con banda",
+          "note": "Banda fija detrás de ti a la altura del pecho. Codos semiflexionados; junta las manos al frente y vuelve lento. Anota los kg que indica tu banda; si no los trae, registra 0.",
           "image": "",
           "video": "",
-          "body": true,
+          "body": false,
           "blocks": [
             {
               "type": "Accesorio",
               "sets": 3,
-              "reps": "6–12"
+              "reps": "12–15"
             }
           ],
           "intensity": "RPE",
@@ -535,9 +535,9 @@ window.GUILLERMO_PROGRAM = {
           ]
         },
         {
-          "id": "press-cerrado-suelo",
-          "name": "Press cerrado con mancuernas en el suelo",
-          "note": "Túmbate boca arriba, con las palmas enfrentadas. Mantén los brazos cerca del tronco y empuja las mancuernas.",
+          "id": "triceps-banda",
+          "name": "Extensión de tríceps con banda",
+          "note": "Banda fija en lo alto de una puerta cerrada. Codos pegados al torso; extiende hasta abajo. Anota los kg que indica tu banda; si no los trae, registra 0.",
           "image": "",
           "video": "",
           "body": false,
@@ -545,7 +545,7 @@ window.GUILLERMO_PROGRAM = {
             {
               "type": "Accesorio",
               "sets": 3,
-              "reps": "8–12"
+              "reps": "10–15"
             }
           ],
           "intensity": "RPE",
@@ -583,9 +583,9 @@ window.GUILLERMO_PROGRAM = {
           ]
         },
         {
-          "id": "pullover-suelo",
-          "name": "Pullover con mancuerna en el suelo",
-          "note": "Túmbate boca arriba. Sujeta una mancuerna con ambas manos y muévela en arco desde encima del pecho hacia atrás, dentro de un recorrido cómodo.",
+          "id": "jalon-banda",
+          "name": "Jalón al pecho con banda",
+          "note": "Banda fija en lo alto de una puerta cerrada. De rodillas o sentado, lleva los codos hacia las costillas sin impulso. Anota los kg que indica tu banda; si no los trae, registra 0.",
           "image": "",
           "video": "",
           "body": false,
@@ -593,7 +593,7 @@ window.GUILLERMO_PROGRAM = {
             {
               "type": "Accesorio",
               "sets": 3,
-              "reps": "10–12"
+              "reps": "10–15"
             }
           ],
           "intensity": "RPE",
@@ -667,12 +667,12 @@ window.GUILLERMO_PROGRAM = {
           ]
         },
         {
-          "id": "crunch-suelo",
-          "name": "Crunch abdominal en el suelo",
-          "note": "Acerca las costillas a la pelvis y despega apenas los hombros. Registra 0 kg si usas solo peso corporal.",
+          "id": "crunch-banda",
+          "name": "Crunch abdominal con banda",
+          "note": "De rodillas, con la banda fija en lo alto de una puerta cerrada. Acerca las costillas a la pelvis sin tirar con los brazos. Anota los kg que indica tu banda; si no los trae, registra 0.",
           "image": "",
           "video": "",
-          "body": true,
+          "body": false,
           "blocks": [
             {
               "type": "Accesorio",
@@ -736,9 +736,9 @@ window.GUILLERMO_PROGRAM = {
           ]
         },
         {
-          "id": "sentadilla-dividida",
-          "name": "Sentadilla dividida con mancuernas",
-          "note": "Deja los pies en el mismo lugar, uno delante del otro. Baja y sube antes de cambiar de lado.",
+          "id": "curl-femoral-banda",
+          "name": "Curl femoral con banda",
+          "note": "Boca abajo o de pie, con la banda en el tobillo y fija al frente a ras de suelo. Lleva el talón al glúteo. Anota los kg que indica tu banda; si no los trae, registra 0.",
           "image": "",
           "video": "",
           "body": false,
@@ -746,7 +746,7 @@ window.GUILLERMO_PROGRAM = {
             {
               "type": "Accesorio",
               "sets": 3,
-              "reps": "8–10 por lado"
+              "reps": "12–15 por lado"
             }
           ],
           "intensity": "RPE",
@@ -847,9 +847,9 @@ window.GUILLERMO_PROGRAM = {
           ]
         },
         {
-          "id": "curl-alterno",
-          "name": "Curl alterno con mancuernas",
-          "note": "Alterna los brazos y gira la palma hacia arriba. Anota las repeticiones por lado.",
+          "id": "curl-banda",
+          "name": "Curl de bíceps con banda",
+          "note": "Pisa la banda, codos pegados al torso y bajada lenta. Anota los kg que indica tu banda; si no los trae, registra 0.",
           "image": "",
           "video": "",
           "body": false,
@@ -857,7 +857,7 @@ window.GUILLERMO_PROGRAM = {
             {
               "type": "Accesorio",
               "sets": 3,
-              "reps": "8–12 por lado"
+              "reps": "10–15"
             }
           ],
           "intensity": "RPE",
@@ -868,9 +868,9 @@ window.GUILLERMO_PROGRAM = {
           ]
         },
         {
-          "id": "patada-triceps",
-          "name": "Patada de tríceps con mancuerna",
-          "note": "Inclina el tronco y apoya la mano libre en el muslo. Mantén el brazo junto al cuerpo y extiende el codo.",
+          "id": "triceps-banda",
+          "name": "Extensión de tríceps con banda",
+          "note": "Banda fija en lo alto de una puerta cerrada. Codos pegados al torso; extiende hasta abajo. Anota los kg que indica tu banda; si no los trae, registra 0.",
           "image": "",
           "video": "",
           "body": false,
@@ -878,7 +878,7 @@ window.GUILLERMO_PROGRAM = {
             {
               "type": "Accesorio",
               "sets": 3,
-              "reps": "10–15 por lado"
+              "reps": "10–15"
             }
           ],
           "intensity": "RPE",

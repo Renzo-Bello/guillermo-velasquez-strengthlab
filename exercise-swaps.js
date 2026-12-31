@@ -6,9 +6,9 @@ const EXERCISE_CATALOG = new Map(TRAINING_DAYS.flatMap(day => day.exercises).map
 const SWAP_EXERCISES = {
   // Ya están en la pauta: solo se indica el equipo.
   'militar': {gear: 'Mancuernas'}, 'militar-maquina': {gear: 'Máquina'}, 'triceps-sobre-cabeza': {gear: 'Mancuernas'},
-  'patada-triceps': {gear: 'Mancuernas'}, 'curl-mancuernas': {gear: 'Mancuernas'}, 'curl-inclinado': {gear: 'Mancuernas'},
+  'curl-mancuernas': {gear: 'Mancuernas'}, 'curl-inclinado': {gear: 'Mancuernas'},
   'curl-alterno': {gear: 'Mancuernas'}, 'martillo': {gear: 'Mancuernas'}, 'curl-barra-z': {gear: 'Barra'},
-  'crunch-suelo': {gear: 'Peso corporal'}, 'zancada-atras': {gear: 'Mancuernas'}, 'sentadilla-dividida': {gear: 'Mancuernas'},
+  'zancada-atras': {gear: 'Mancuernas'},
   'rumano-mancuernas': {gear: 'Mancuernas'}, 'sumo-mancuerna': {gear: 'Mancuernas'},
   // Gimnasio · pecho y hombros
   'press-mancuernas-plano': {name: 'Press plano con mancuernas', gear: 'Mancuernas', muscles: 'pecho-maquina', note: 'Escápulas retraídas y pies firmes. Anota los kg de una mancuerna.'},
@@ -45,7 +45,7 @@ const SWAP_EXERCISES = {
   'curl-femoral-tumbado': {name: 'Curl femoral tumbado', gear: 'Máquina', muscles: 'curl-femoral-sentado', note: 'Pelvis pegada al banco.'},
   'curl-femoral-polea': {name: 'Curl femoral de pie en polea', gear: 'Polea', muscles: 'curl-femoral-sentado', side: true, note: 'Una pierna a la vez. Anota los kg por lado.'},
   'aductor-polea': {name: 'Aductor en polea', gear: 'Polea', muscles: 'aductores', side: true, note: 'Una pierna a la vez y torso estable. Anota los kg por lado.'},
-  // Casa · mancuernas y peso corporal, sin banco
+  // Casa · mancuernas, bandas y peso corporal, sin banco
   'press-suelo-unilateral': {name: 'Press en el suelo a una mano', gear: 'Mancuernas', muscles: 'press-suelo', side: true, note: 'Rodillas flexionadas y tronco quieto. Completa ambos lados.'},
   'aperturas-suelo': {name: 'Aperturas con mancuernas en el suelo', gear: 'Mancuernas', muscles: 'peck-deck', note: 'Codos semiflexionados; baja hasta que los brazos toquen suavemente el suelo.'},
   'flexiones-inclinadas': {name: 'Flexiones con manos elevadas', gear: 'Peso corporal', muscles: 'flexiones', body: true, note: 'Apoya las manos en una superficie firme y alta. Más altura, menos dificultad. Registra 0 kg.'},
@@ -68,6 +68,29 @@ const SWAP_EXERCISES = {
   'zancada-lateral': {name: 'Zancada lateral con mancuerna', gear: 'Mancuernas', muscles: 'sumo-mancuerna', side: true, note: 'Rango cómodo y pie de apoyo firme.'},
   'rumano-una-pierna': {name: 'Peso muerto rumano a una pierna', gear: 'Mancuernas', muscles: 'rumano-mancuernas', side: true, note: 'Apoya la punta del otro pie atrás para mantener el equilibrio.'},
   'puente-gluteo': {name: 'Puente de glúteo con mancuerna', gear: 'Mancuernas', muscles: 'rumano-mancuernas', note: 'Mancuerna sobre la cadera; sube hasta alinear tronco y muslos.'},
+  // Casa · salieron de la pauta al entrar las bandas; siguen como variantes y en la biblioteca del panel
+  'flexiones': {name: 'Flexiones de brazos', gear: 'Peso corporal', muscles: 'flexiones', body: true, note: 'Mantén el cuerpo alineado. Puedes apoyar las rodillas para ajustar la dificultad. Registra 0 kg.'},
+  'press-cerrado-suelo': {name: 'Press cerrado con mancuernas en el suelo', gear: 'Mancuernas', muscles: 'press-cerrado-suelo', note: 'Túmbate boca arriba, con las palmas enfrentadas. Mantén los brazos cerca del tronco y empuja las mancuernas.'},
+  'pullover-suelo': {name: 'Pullover con mancuerna en el suelo', gear: 'Mancuernas', muscles: 'pullover-suelo', note: 'Túmbate boca arriba. Sujeta una mancuerna con ambas manos y muévela en arco desde encima del pecho hacia atrás, dentro de un recorrido cómodo.'},
+  'crunch-suelo': {name: 'Crunch abdominal en el suelo', gear: 'Peso corporal', muscles: 'crunch-suelo', body: true, note: 'Acerca las costillas a la pelvis y despega apenas los hombros. Registra 0 kg si usas solo peso corporal.'},
+  'sentadilla-dividida': {name: 'Sentadilla dividida con mancuernas', gear: 'Mancuernas', muscles: 'sentadilla-dividida', side: true, note: 'Deja los pies en el mismo lugar, uno delante del otro. Baja y sube antes de cambiar de lado.'},
+  'patada-triceps': {name: 'Patada de tríceps con mancuerna', gear: 'Mancuernas', muscles: 'patada-triceps', side: true, note: 'Inclina el tronco y apoya la mano libre en el muslo. Mantén el brazo junto al cuerpo y extiende el codo.'},
+  // Casa · bandas elásticas
+  'aperturas-banda': {name: 'Aperturas de pecho con banda', gear: 'Banda', muscles: 'peck-deck', note: 'Banda fija detrás de ti a la altura del pecho. Codos semiflexionados; junta las manos al frente y vuelve lento. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'triceps-banda': {name: 'Extensión de tríceps con banda', gear: 'Banda', muscles: 'triceps-polea', note: 'Banda fija en lo alto de una puerta cerrada. Codos pegados al torso; extiende hasta abajo. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'jalon-banda': {name: 'Jalón al pecho con banda', gear: 'Banda', muscles: 'jalon-abierto', note: 'Banda fija en lo alto de una puerta cerrada. De rodillas o sentado, lleva los codos hacia las costillas sin impulso. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'crunch-banda': {name: 'Crunch abdominal con banda', gear: 'Banda', muscles: 'crunch-polea', note: 'De rodillas, con la banda fija en lo alto de una puerta cerrada. Acerca las costillas a la pelvis sin tirar con los brazos. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'curl-femoral-banda': {name: 'Curl femoral con banda', gear: 'Banda', muscles: 'curl-femoral-sentado', side: true, note: 'Boca abajo o de pie, con la banda en el tobillo y fija al frente a ras de suelo. Lleva el talón al glúteo. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'curl-banda': {name: 'Curl de bíceps con banda', gear: 'Banda', muscles: 'curl-barra-z', note: 'Pisa la banda, codos pegados al torso y bajada lenta. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'press-banda': {name: 'Press de pecho de pie con banda', gear: 'Banda', muscles: 'press-suelo', note: 'Pasa la banda por detrás de la espalda, a la altura del pecho, y empuja al frente. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'press-hombro-banda': {name: 'Press de hombros con banda', gear: 'Banda', muscles: 'militar', note: 'Pisa la banda y empuja hacia arriba sin arquear la espalda. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'triceps-banda-cabeza': {name: 'Extensión de tríceps sobre la cabeza con banda', gear: 'Banda', muscles: 'triceps-sobre-cabeza', note: 'Pisa la banda por detrás y extiende los codos hacia arriba. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'remo-banda': {name: 'Remo sentado con banda', gear: 'Banda', muscles: 'remo-inclinado', note: 'Banda fija al frente, a la altura del pecho. Lleva los codos atrás con el tronco estable. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'jalon-banda-unilateral': {name: 'Jalón a una mano con banda', gear: 'Banda', muscles: 'jalon-abierto', side: true, note: 'Banda fija en lo alto de una puerta cerrada. Lleva el codo a la cadera. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'martillo-banda': {name: 'Curl martillo con banda', gear: 'Banda', muscles: 'martillo', note: 'Pisa la banda, palmas enfrentadas y codos pegados al torso. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'sentadilla-banda': {name: 'Sentadilla con banda', gear: 'Banda', muscles: 'goblet', note: 'Pisa la banda y sujétala a la altura de los hombros. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'rumano-banda': {name: 'Peso muerto rumano con banda', gear: 'Banda', muscles: 'rumano-mancuernas', note: 'Pisa la banda, lleva las caderas atrás y sube apretando los glúteos. Anota los kg que indica tu banda; si no los trae, registra 0.'},
+  'aductor-banda': {name: 'Aductor de pie con banda', gear: 'Banda', muscles: 'aductores', side: true, note: 'Banda en el tobillo, fija a un lado a ras de suelo. Cruza la pierna por delante, con apoyo si lo necesitas. Anota los kg que indica tu banda; si no los trae, registra 0.'},
 };
 
 // Orden de sugerencia: primero la opción más parecida que usa otra estación.
@@ -93,23 +116,29 @@ const GYM_ALTERNATIVES = {
   'aductores': ['aductor-polea', 'sumo-mancuerna', 'zancada-lateral'],
 };
 const HOME_ALTERNATIVES = {
-  'press-suelo': ['press-suelo-unilateral', 'aperturas-suelo', 'flexiones-inclinadas'],
-  'flexiones': ['flexiones-inclinadas', 'aperturas-suelo', 'press-suelo-unilateral'],
-  'militar': ['press-arnold', 'militar-unilateral', 'flexiones-pica'],
-  'triceps-sobre-cabeza': ['patada-triceps', 'frances-suelo', 'flexiones-cerradas'],
-  'patada-triceps': ['triceps-sobre-cabeza', 'frances-suelo', 'flexiones-cerradas'],
-  'press-cerrado-suelo': ['flexiones-cerradas', 'frances-suelo', 'patada-triceps'],
-  'remo-unilateral': ['remo-supino', 'remo-abierto-mancuernas', 'pullover-suelo-dos'],
-  'remo-inclinado': ['remo-supino', 'remo-abierto-mancuernas', 'pullover-suelo-dos'],
-  'pullover-suelo': ['pullover-suelo-dos', 'remo-supino', 'remo-abierto-mancuernas'],
-  'curl-alterno': ['curl-mancuernas', 'curl-concentrado', 'martillo'],
-  'martillo': ['martillo-cruzado', 'curl-inverso-mancuernas', 'curl-alterno'],
-  'crunch-suelo': ['crunch-inverso', 'elevacion-piernas-suelo', 'bicicleta-abdominal'],
-  'goblet': ['sentadilla-mancuernas', 'goblet-pausa', 'zancada-adelante'],
-  'zancada-atras': ['zancada-adelante', 'zancada-lateral', 'sentadilla-mancuernas'],
+  'press-suelo': ['press-banda', 'press-suelo-unilateral', 'aperturas-suelo', 'flexiones-inclinadas'],
+  'aperturas-banda': ['aperturas-suelo', 'press-banda', 'flexiones'],
+  'flexiones': ['flexiones-inclinadas', 'aperturas-suelo', 'press-suelo-unilateral', 'press-banda'],
+  'militar': ['press-hombro-banda', 'press-arnold', 'militar-unilateral', 'flexiones-pica'],
+  'triceps-sobre-cabeza': ['triceps-banda-cabeza', 'patada-triceps', 'frances-suelo', 'flexiones-cerradas'],
+  'triceps-banda': ['patada-triceps', 'frances-suelo', 'press-cerrado-suelo'],
+  'patada-triceps': ['triceps-sobre-cabeza', 'triceps-banda', 'frances-suelo', 'flexiones-cerradas'],
+  'press-cerrado-suelo': ['triceps-banda', 'flexiones-cerradas', 'frances-suelo', 'patada-triceps'],
+  'remo-unilateral': ['remo-banda', 'remo-supino', 'remo-abierto-mancuernas', 'pullover-suelo-dos'],
+  'remo-inclinado': ['remo-banda', 'remo-supino', 'remo-abierto-mancuernas', 'pullover-suelo-dos'],
+  'jalon-banda': ['jalon-banda-unilateral', 'pullover-suelo', 'remo-supino'],
+  'pullover-suelo': ['jalon-banda', 'pullover-suelo-dos', 'remo-supino', 'remo-abierto-mancuernas'],
+  'curl-alterno': ['curl-banda', 'curl-mancuernas', 'curl-concentrado', 'martillo'],
+  'curl-banda': ['curl-alterno', 'curl-mancuernas', 'curl-concentrado'],
+  'martillo': ['martillo-banda', 'martillo-cruzado', 'curl-inverso-mancuernas', 'curl-alterno'],
+  'crunch-banda': ['crunch-suelo', 'crunch-inverso', 'bicicleta-abdominal'],
+  'crunch-suelo': ['crunch-banda', 'crunch-inverso', 'elevacion-piernas-suelo', 'bicicleta-abdominal'],
+  'goblet': ['sentadilla-banda', 'sentadilla-mancuernas', 'goblet-pausa', 'zancada-adelante'],
+  'zancada-atras': ['zancada-adelante', 'sentadilla-dividida', 'zancada-lateral', 'sentadilla-mancuernas'],
   'sentadilla-dividida': ['zancada-adelante', 'zancada-lateral', 'sentadilla-mancuernas'],
-  'rumano-mancuernas': ['rumano-una-pierna', 'puente-gluteo'],
-  'sumo-mancuerna': ['zancada-lateral', 'sentadilla-mancuernas', 'puente-gluteo'],
+  'rumano-mancuernas': ['rumano-banda', 'rumano-una-pierna', 'puente-gluteo'],
+  'curl-femoral-banda': ['rumano-una-pierna', 'puente-gluteo', 'rumano-banda'],
+  'sumo-mancuerna': ['aductor-banda', 'zancada-lateral', 'sentadilla-mancuernas', 'puente-gluteo'],
 };
 
 function exerciseAlternatives(id, home) {
@@ -118,6 +147,14 @@ function exerciseAlternatives(id, home) {
 }
 // Un ejercicio puede estar en ambos lugares; los registros guardados valen para los dos.
 function allowedExerciseSwaps(id) { return [...exerciseAlternatives(id, false), ...exerciseAlternatives(id, true)]; }
+
+// Ejercicios de casa que el panel del entrenador ofrece además de los de la pauta.
+const HOME_LIBRARY = ['flexiones', 'press-cerrado-suelo', 'pullover-suelo', 'crunch-suelo', 'sentadilla-dividida', 'patada-triceps', 'aperturas-banda', 'triceps-banda', 'jalon-banda', 'crunch-banda', 'curl-femoral-banda', 'curl-banda', 'press-banda', 'press-hombro-banda', 'triceps-banda-cabeza', 'remo-banda', 'martillo-banda', 'sentadilla-banda', 'rumano-banda', 'aductor-banda'];
+function libraryExercise(id) {
+  const {name, note, body, side} = swapExercise(id);
+  return {id, name, note, image: '', video: '', body, intensity: 'RPE', targetRpe: ['8', '8', '8'],
+    blocks: [{type: 'Accesorio', sets: 3, reps: '10–15' + (side ? ' por lado' : '')}]};
+}
 
 const SWAP_REASONS = Object.freeze({
   ocupada: 'Está ocupada',

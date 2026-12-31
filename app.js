@@ -69,7 +69,7 @@ function renderExerciseSwaps(session,plan,original,active){
   return note+'<p class="swap-note muted">Puedes cambiar el ejercicio antes de registrar series.</p>';
  }
  const isMain=['Push Basic','Pull Basic','Básico'].includes(original.blocks[0]?.type);
- const reasons=Object.entries(SWAP_REASONS).map(([id,label])=>`<button class="quiet" type="button" data-swap-reason="${id}" aria-pressed="false">${label}</button>`).join('');
+ const reasons=Object.entries(SWAP_REASONS).filter(([id])=>id!=='ocupada'||locationForDay(day)!=='Casa').map(([id,label])=>`<button class="quiet" type="button" data-swap-reason="${id}" aria-pressed="false">${label}</button>`).join('');
  const back=changed?`<button class="quiet swap-back" type="button" data-swap-to="${original.id}">Volver a ${escapeHTML(original.name)}</button>`:'';
  return `${note}<details class="exercise-swap" data-swap-from="${original.id}"><summary>${changed?'Cambiar de nuevo':'Cambiar ejercicio'}</summary>
   ${isMain?'<p>Es un ejercicio básico de tu bloque. Si puedes esperar, mantenlo.</p>':''}
@@ -153,7 +153,7 @@ function render(){
  $('exercises').querySelectorAll('.rpe-real').forEach(input=>input.onchange=()=>{const ex=dayPlan().exercises.find(e=>e.id===input.dataset.ex),i=Number(input.dataset.set);if(!Plan.RPE.includes(input.value))return;const v={...entry(ex,i),rpe:input.value};session().entries[ex.id][i]=v;persist();});
  $('exercises').querySelectorAll('.done').forEach(b=>b.onclick=()=>{
   const ex=dayPlan().exercises.find(e=>e.id===b.dataset.ex),i=Number(b.dataset.set),v={...entry(ex,i)};
-  if(!v.done&&(v.kg===''||v.reps==='')){toast('Registra la carga y las repeticiones. Usa 0 kg si entrenaste con tu peso corporal.');b.parentElement.querySelector(v.kg===''?'[data-field=kg]':'[data-field=reps]').focus();return;}
+  if(!v.done&&(v.kg===''||v.reps==='')){toast('Registra la carga y las repeticiones. Usa 0 kg con tu peso corporal o si tu banda no indica kg.');b.parentElement.querySelector(v.kg===''?'[data-field=kg]':'[data-field=reps]').focus();return;}
   if(b.parentElement.querySelector('[aria-invalid="true"]')){toast('Revisa el valor introducido.');return;}
   v.done=!v.done;session().entries[ex.id][i]=v;session().finished=false;persist();updateRow(ex.id,i,v);updateCompletion();
  });
@@ -249,7 +249,7 @@ const weekLinks=$('home-week');
 function renderLocationControls(){
  const start=day-day%DAYS_PER_LOCATION,home=start!==0;
  document.querySelectorAll('[data-location]').forEach(b=>b.setAttribute('aria-pressed',String(Boolean(Number(b.dataset.location))===home)));
- document.querySelectorAll('[data-location-help]').forEach(el=>el.textContent=home?'Mancuernas y peso corporal · sin banco ni máquinas':'Pauta de gimnasio · máquinas, poleas y pesos libres');
+ document.querySelectorAll('[data-location-help]').forEach(el=>el.textContent=home?'Mancuernas y bandas elásticas · sin banco ni máquinas. Revisa que la banda no tenga cortes y que quede bien fija.':'Pauta de gimnasio · máquinas, poleas y pesos libres');
  const visible=ROUTINE.slice(start,start+DAYS_PER_LOCATION);
  const buttons=attr=>visible.map((d,i)=>`<button type="button" class="day ${i+start===day?'active':''}" aria-pressed="${i+start===day}" ${attr}="${i+start}"><small>DÍA ${i+1}</small><strong>${escapeHTML(d.name)}</strong></button>`).join('');
  $('days').innerHTML=buttons('data-day');

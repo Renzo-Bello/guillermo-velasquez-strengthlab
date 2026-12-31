@@ -7,7 +7,9 @@ const safeText = value => String(value ?? '').replace(/[&<>"']/g, character => (
 const draftKey = 'strengthlab-guillermo-coach-draft-v1';
 const publishedBranch = 'gh-pages';
 const endpoint = 'https://api.github.com/repos/Renzo-Bello/guillermo-velasquez-strengthlab/contents/published-program.js';
-const catalog = [...EXERCISE_CATALOG.values()].sort((a,b) => a.name.localeCompare(b.name, 'es'));
+const homeLibrary = HOME_LIBRARY.filter(id => !EXERCISE_CATALOG.has(id)).map(libraryExercise);
+const library = new Map([...EXERCISE_CATALOG, ...homeLibrary.map(ex => [ex.id, ex])]);
+const catalog = [...library.values()].sort((a,b) => a.name.localeCompare(b.name, 'es'));
 const dayContainer = el('coach-days');
 
 let baseId = PUBLISHED_PROGRAM_ID;
@@ -94,6 +96,7 @@ function renderDays() {
   const open = new Set([...dayContainer.querySelectorAll('details[open]')].map(detail=>detail.dataset.key));
   dayContainer.innerHTML = draft.map((day,index)=>{
     const locationIds=new Set(TRAINING_DAYS.filter((_,i)=>locationForDay(i)===locationForDay(index)).flatMap(d=>d.exercises.map(ex=>ex.id)));
+    if(locationForDay(index)==='Casa')HOME_LIBRARY.forEach(id=>locationIds.add(id));
     const choices=catalog.filter(ex=>locationIds.has(ex.id)&&!day.exercises.some(active=>active.id===ex.id));
     const total=day.exercises.reduce((sum,ex)=>sum+blocksTotal(ex),0);
     const key='day-'+index;
@@ -159,7 +162,7 @@ dayContainer.addEventListener('click',event=>{
   const {day,dayIndex,ex,exIndex,blockIndex,block}=context(button);
   switch(button.dataset.action){
     case 'add-exercise': {
-      const chosen=EXERCISE_CATALOG.get(planSelection(dayIndex)?.value);
+      const chosen=library.get(planSelection(dayIndex)?.value);
       if(!chosen||day.exercises.some(item=>item.id===chosen.id)||day.exercises.length>=20)return;
       day.exercises.push(structuredClone(chosen));
       break;
